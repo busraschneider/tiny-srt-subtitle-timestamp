@@ -31,3 +31,10 @@ Cue text is preserved verbatim, including internal blank lines? No — a blank l
 - `parseSrt(text)` → array of `{ index, start, end, text }`. `start` and `end` are integer milliseconds. Throws on malformed input.
 - `parseTimestamp(text)` → integer milliseconds. Throws on malformed input.
 - `formatTimestamp(millis)` → `"HH:MM:SS,mmm"`. Throws on negative or non-integer input.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
